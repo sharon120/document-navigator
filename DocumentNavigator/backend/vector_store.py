@@ -1,9 +1,10 @@
+import os
+import pickle
 import faiss
 import numpy as np
-import pickle
-import os
 
-VECTOR_DB = "../vector_db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+VECTOR_DB = os.path.join(BASE_DIR, "vector_db")
 
 os.makedirs(VECTOR_DB, exist_ok=True)
 
@@ -17,9 +18,9 @@ def save_vectors(embeddings, chunks):
 
     index.add(embeddings)
 
-    faiss.write_index(index, f"{VECTOR_DB}/index.faiss")
+    faiss.write_index(index, os.path.join(VECTOR_DB, "index.faiss"))
 
-    with open(f"{VECTOR_DB}/chunks.pkl", "wb") as f:
+    with open(os.path.join(VECTOR_DB, "chunks.pkl"), "wb") as f:
         pickle.dump(chunks, f)
 
     return len(chunks)

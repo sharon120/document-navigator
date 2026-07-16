@@ -43,26 +43,35 @@ def home():
     }
 
 
+from fastapi import HTTPException
+import traceback
+
+
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
-    path = save_pdf(file)
+    try:
+        path = save_pdf(file)
 
-    text = read_pdf(path)
+        text = read_pdf(path)
 
-    chunks = split_text(text)
+        chunks = split_text(text)
 
-    embeddings = create_embeddings(chunks)
+        embeddings = create_embeddings(chunks)
 
-    stored = save_vectors(embeddings, chunks)
+        stored = save_vectors(embeddings, chunks)
 
-    return {
-        "filename": file.filename,
-        "characters": len(text),
-        "total_chunks": len(chunks),
-        "embedding_dimension": len(embeddings[0]),
-        "stored_vectors": stored,
-        "first_chunk": chunks[0]
-    }
+        return {
+            "filename": file.filename,
+            "characters": len(text),
+            "total_chunks": len(chunks),
+            "embedding_dimension": len(embeddings[0]),
+            "stored_vectors": stored,
+            "first_chunk": chunks[0]
+        }
+
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/ask")
