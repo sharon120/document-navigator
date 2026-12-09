@@ -140,7 +140,14 @@ npm install
 npm run dev
 ```
 Open **http://localhost:5173** in your browser.
-
+### 🔗 **Live demo:**
+```
+https://document-navigator-sand.vercel.app
+```
+### **Deployment:**
+```
+Frontend on Vercel, backend on Render (Python 3.12)
+```
 ## 💬 Example Questions
 
 After uploading a document, you can ask things like:
