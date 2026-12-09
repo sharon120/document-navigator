@@ -71,6 +71,9 @@ async def upload_pdf(file: UploadFile = File(...)):
 
     except Exception as e:
         traceback.print_exc()
+        # Treat invalid PDF / corrupted file as a client error
+        if isinstance(e, ValueError):
+            raise HTTPException(status_code=400, detail=str(e))
         raise HTTPException(status_code=500, detail=str(e))
 
 

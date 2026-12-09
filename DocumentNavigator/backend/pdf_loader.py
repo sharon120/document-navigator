@@ -1,6 +1,7 @@
 import os
 import shutil
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError, PdfStreamError
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
@@ -18,7 +19,10 @@ def save_pdf(file):
 
 
 def read_pdf(file_path):
-    reader = PdfReader(file_path)
+    try:
+        reader = PdfReader(file_path)
+    except (PdfReadError, PdfStreamError) as e:
+        raise ValueError("Uploaded file is not a valid PDF or is corrupted") from e
 
     text = ""
 
