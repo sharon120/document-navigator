@@ -169,4 +169,4 @@ Ideas for extending the project:
 
 ## 👤 Author
 
-**<Sharon Harshini L M>** — <Saveetha Engineering College>, Department of Computer Science and Engineering
+**Sharon Harshini L M** — **Saveetha Engineering College**, Department of Computer Science and Engineering
