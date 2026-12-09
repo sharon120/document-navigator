@@ -2,8 +2,6 @@
 
 An AI-powered document question-answering application. Upload a PDF, ask questions in natural language, and get answers grounded in the document's own content, with source references.
 
-> Final-year B.E. CSE project
-
 ---
 
 ## 📌 Problem Statement
