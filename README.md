@@ -1,6 +1,36 @@
-# 📄 AI-Powered Document Navigator using Retrieval-Augmented Generation (RAG)
+<div align="center">
 
-An AI-powered document question-answering application. Upload a PDF, ask questions in natural language, and get answers grounded in the document's own content, with source references.
+# Document Navigator
+
+**AI-Powered Document Navigator using Retrieval-Augmented Generation (RAG)**
+
+*Ask your documents anything. Get answers grounded in the source.*
+
+Upload a PDF, ask questions in plain English, and Document Navigator retrieves the most relevant passages with semantic search and generates an answer with Google Gemini, with source references.
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/FAISS-Vector%20Search-0467DF" alt="FAISS" />
+  <img src="https://img.shields.io/badge/Google-Gemini-8E75B2?logo=googlegemini&logoColor=white" alt="Gemini" />
+  <img src="https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=black" alt="Render" />
+</p>
+
+<p>
+  <a href="https://document-navigator-sand.vercel.app"><b>🔗 Live Demo</b></a> ·
+  <a href="#-system-architecture">Architecture</a> ·
+  <a href="#-rag-workflow">RAG Workflow</a> ·
+  <a href="#-installation-and-execution">Setup</a> ·
+  <a href="#-limitations">Limitations</a>
+</p>
+
+"<img width="959" height="500" alt="image" src="https://github.com/user-attachments/assets/1a280ee9-70a4-4ff9-a16f-1e5a2750bf0a" />"
+
+<sub>Final-year B.E Computer Science and Engineering project</sub>
+
+</div>
 
 ---
 
@@ -23,18 +53,19 @@ Finding specific information in long documents means reading page after page or 
 - Vector similarity search with **FAISS**
 - Answer generation with **Google Gemini**
 - Source references for generated answers
-- React chat interface with system status indicator
+- React chat interface with a system status indicator
 
 ## 🧰 Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | React, Vite, JavaScript, CSS |
-| Backend | Python — <!-- CONFIRM: Flask / FastAPI --> |
-| Vector Store | FAISS (`index.faiss`) with chunk metadata saved as `chunks.pkl` |
-| Embeddings | <!-- CONFIRM: embedding model/library used in embeddings.py --> |
-| LLM | Google Gemini — <!-- CONFIRM: model name from gemini.py / models.txt --> |
-| PDF Parsing | <!-- CONFIRM: library used in pdf_loader.py --> |
+| Backend | Python 3.12 |
+| Vector Store | FAISS (`index.faiss`), with chunk text saved as `chunks.pkl` |
+| Embeddings | Embedding model loaded lazily on first use (`embeddings.py`) |
+| LLM | Google Gemini via the Google Gemini SDK (`gemini.py`) |
+| PDF Parsing | Text extraction in `pdf_loader.py` |
+| Deployment | Frontend on Vercel, backend on Render |
 
 ## 🏗️ System Architecture
 
@@ -74,42 +105,42 @@ flowchart LR
 ## 📁 Project Structure
 
 ```
-DocumentNavigator/
-├── backend/
-│   ├── app.py              # API server / entry point
-│   ├── agent.py
-│   ├── pdf_loader.py       # PDF text extraction
-│   ├── chunker.py          # Text chunking
-│   ├── embeddings.py       # Embedding generation
-│   ├── vector_store.py     # FAISS index handling
-│   ├── search.py           # Similarity search
-│   ├── rag.py              # RAG pipeline
-│   ├── gemini.py           # Gemini LLM integration
-│   ├── utils.py
-│   ├── requirements.txt
-│   ├── .env.example        # Environment variable template
-│   └── sample.pdf          # Sample document for testing
-├── frontend/
-│   ├── src/                # React components (App.jsx, main.jsx, CSS)
-│   ├── public/
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── .gitignore
-└── README.md
+document-navigator/
+└── DocumentNavigator/
+    ├── backend/
+    │   ├── app.py              # API server / entry point
+    │   ├── agent.py
+    │   ├── pdf_loader.py       # PDF text extraction
+    │   ├── chunker.py          # Text chunking
+    │   ├── embeddings.py       # Embedding generation
+    │   ├── vector_store.py     # FAISS index handling
+    │   ├── search.py           # Similarity search
+    │   ├── rag.py              # RAG pipeline
+    │   ├── gemini.py           # Gemini LLM integration
+    │   ├── utils.py
+    │   ├── requirements.txt
+    │   ├── runtime.txt         # Python version for deployment
+    │   └── sample.pdf          # Sample document for testing
+    ├── frontend/
+    │   ├── src/                # React components (App.jsx, main.jsx, CSS)
+    │   ├── public/
+    │   ├── index.html
+    │   ├── package.json
+    │   └── vite.config.js
+    └── .gitignore
 ```
 
 ## ⚙️ Installation and Execution
 
 ### Prerequisites
-- Python 3.x
+- Python 3.12
 - Node.js and npm
 - A Google Gemini API key
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/sharon120/document-navigator.git
+cd document-navigator/DocumentNavigator
 ```
 
 ### 2. Backend setup
@@ -121,16 +152,14 @@ venv\Scripts\activate          # Windows
 pip install -r requirements.txt
 ```
 
-Create a `.env` file from the template and add your key:
-```bash
-copy .env.example .env         # Windows
-# cp .env.example .env         # macOS / Linux
+Create a `.env` file inside `backend/` and add your Gemini API key:
 ```
-<!-- CONFIRM: variable name(s) expected by gemini.py -->
+<API_KEY_NAME_USED_IN_gemini.py>=your_api_key_here
+```
 
 Start the backend:
 ```bash
-<!-- CONFIRM: e.g. python app.py  OR  uvicorn app:app --reload -->
+<BACKEND_START_COMMAND>
 ```
 
 ### 3. Frontend setup
@@ -140,14 +169,11 @@ npm install
 npm run dev
 ```
 Open **http://localhost:5173** in your browser.
-### 🔗 **Live demo:**
-```
-https://document-navigator-sand.vercel.app
-```
-### **Deployment:**
-```
-Frontend on Vercel, backend on Render (Python 3.12)
-```
+
+### Live deployment
+- **Live demo:** https://document-navigator-sand.vercel.app
+- **Deployment:** frontend on Vercel, backend on Render (Python 3.12)
+
 ## 💬 Example Questions
 
 After uploading a document, you can ask things like:
@@ -162,8 +188,7 @@ After uploading a document, you can ask things like:
 
 - Supports **PDF files only** (maximum 50 MB).
 - Answer quality depends on the quality of text extraction; scanned PDFs without selectable text may not work.
-- Answers depend on the Gemini API and require an internet connection and API key.
-- <!-- Add any other limitations you observed during testing -->
+- Answers depend on the Gemini API and require an internet connection and an API key.
 
 ## 🚀 Future Enhancements
 
@@ -172,8 +197,7 @@ Ideas for extending the project:
 - Support more file formats (DOCX, TXT)
 - Multi-document question answering
 - Conversation memory for follow-up questions
-- Deployment as a hosted web application
 
 ## 👤 Author
 
-**Sharon Harshini L M** — **Saveetha Engineering College**, Department of Computer Science and Engineering
+**Sharon Harshini L M** — Saveetha Engineering College, Department of Computer Science and Engineering
