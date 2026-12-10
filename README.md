@@ -26,7 +26,7 @@ Upload a PDF, ask questions in plain English, and Document Navigator retrieves t
   <a href="#-limitations">Limitations</a>
 </p>
 
-"<img width="959" height="500" alt="image" src="https://github.com/user-attachments/assets/1a280ee9-70a4-4ff9-a16f-1e5a2750bf0a" />"
+<img width="959" height="500" alt="image" src="https://github.com/user-attachments/assets/1a280ee9-70a4-4ff9-a16f-1e5a2750bf0a" />
 
 <sub>Final-year B.E Computer Science and Engineering project</sub>
 
